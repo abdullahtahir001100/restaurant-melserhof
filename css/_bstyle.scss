@@ -1,0 +1,381 @@
+// ========events page======
+.all_banner {
+    .cntnt_b {
+        max-width: 57rem;
+        text-align: center;
+        margin: 0 auto 3rem;
+
+        h1 {
+            margin-bottom: 1.5rem;
+        }
+
+        p {
+            font-size: 1.8rem;
+        }
+    }
+
+    .image {
+        @include img(34.5%);
+        box-shadow: none;
+
+        img {
+            @include object;
+            @include pos;
+        }
+    }
+}
+
+.event_section_b {
+    padding-top: 0;
+
+    .cntnt_b {
+        max-width: 82rem;
+        text-align: center;
+        margin: 0 auto 4rem;
+    }
+
+    .flex {
+        margin: -1rem;
+
+        .col {
+            flex: unset;
+            width: calc(100% / 3);
+            padding: 1rem;
+
+            .inner {
+                background-color: rgba($color , 0.3);
+                @include radius(10px);
+                padding: 1.2rem;
+
+                .image {
+                    @include img(85%);
+                    box-shadow: none;
+
+                    img {
+                        @include object;
+                        @include pos;
+                    }
+                }
+
+                .txt_b {
+                    margin: 1.5rem 0 1.1rem;
+
+                    p {
+                        margin-bottom: 0;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.grid_b_section {
+    padding: 0;
+
+    .flex {
+        .colL {
+            width: 50%;
+            padding-right: 6rem;
+            align-self: center;
+
+            h2 {
+                margin-bottom: 1.2rem;
+            }
+
+            >p {
+                font-size: 1.8rem;
+            }
+
+            ul {
+                @include list;
+                margin: 2rem 0 4rem;
+
+                li {
+                    @include flex;
+                    margin-bottom: 2rem;
+                    gap: 3rem;
+
+                    .img_icon {
+                        width: 6rem;
+                        height: 6rem;
+                        overflow: hidden;
+                        align-self: center;
+
+                        img {
+                            @include object(contain);
+                        }
+                    }
+
+                    .txt_b {
+                        flex: 1;
+                        padding-left: 2rem;
+                        position: relative;
+
+                        &:before {
+                            @include pos($r: null, $t: .8rem, $b: .8rem);
+                            content: '';
+                            width: .2rem;
+                            background-color: $color3;
+                        }
+
+                        &:after {
+                            @include pos($r: null, $l: -.6rem);
+                            content: '';
+                            height: fit-content;
+                            border-top: .6rem solid #5c403300;
+                            border-bottom: .6rem solid #5c403300;
+                            border-right: .6rem solid #5d4033;
+                            margin: auto;
+                        }
+
+                        p {
+                            &:first-child {
+                                text-transform: uppercase;
+                                font-family: "Poppins Medium";
+                                margin-bottom: .5rem;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .colR {
+            width: 50%;
+
+            .image {
+                @include img(65%);
+
+                img {
+                    @include object;
+                    @include pos;
+                    padding: 1rem;
+                }
+            }
+        }
+    }
+}
+
+.numbers_b_section {
+    .contain {
+        >.flex {
+            .colL {
+                width: 30%;
+                padding-right: 2rem;
+
+                .image {
+                    @include img(65%);
+                    height: 100%;
+
+                    img {
+                        @include object;
+                        @include pos;
+                    }
+                }
+            }
+
+            .colR {
+                width: 70%;
+                padding-left: 1rem;
+
+                .flex {
+                    .col_inner_left {
+                        width: 70%;
+                        padding: 4rem 4rem 2rem;
+
+                        .icon_img {
+                            width: 7rem;
+                            height: 7rem;
+                            overflow: hidden;
+                            @include radius(50%);
+                            padding: 1.5rem;
+                            background-color: $color;
+                            margin-bottom: 1rem;
+
+                            img {
+                                @include object(contain);
+                            }
+                        }
+
+                        h2 {
+                            margin-bottom: 1.5rem;
+                            color: #5C4033;
+                        }
+                    }
+
+                    .col_inner_right {
+                        width: 30%;
+                        padding-left: 1rem;
+
+                        .image {
+                            @include img(65%);
+                            height: 100%;
+
+                            img {
+                                @include object;
+                                @include pos;
+                            }
+                        }
+                    }
+                }
+
+                .numbers_b_blk {
+                    margin-top: 2rem;
+                    @include flex($flow: wrap);
+                    @include radius(15px);
+                    padding: 5rem;
+                    background-color: $color;
+
+                    * {
+                        color: $light;
+                    }
+
+                    .col {
+                        flex: unset;
+                        width: 25%;
+                        padding: 1rem;
+
+                        h1 {
+                            font-family: "Poppins Medium";
+
+                            font-size: 4rem;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+.gallery_b_section {
+    padding-top: 0;
+
+    .cntnt_b {
+        max-width: 57rem;
+        margin: 0 auto 4rem;
+        text-align: center;
+
+        h2 {
+            margin-bottom: 1.5rem;
+        }
+    }
+}
+
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 20px;
+
+    .gallery-item {
+        overflow: hidden;
+        @include img(80%);
+        box-shadow: none;
+        @include radius(0);
+        cursor: pointer;
+
+        img {
+            @include object;
+            @include pos;
+            @include trans;
+
+            &:hover {
+                @include trans;
+                transform: scale(1.05);
+            }
+        }
+
+        .txt_b {
+            @include pos($t: 2rem, $b: 2rem, $l: 2rem, $r: 2rem);
+            background-color: $color3;
+            @include flex(center, center);
+            opacity: 0;
+            @include trans;
+
+            .icon_btn {
+                width: 4.5rem;
+                height: 4.5rem;
+                overflow: hidden;
+                font-size: 2rem;
+                background-color: $light;
+                @include flex(center, center);
+                color: $color3;
+            }
+        }
+
+        &:hover {
+            .txt_b {
+                @include trans;
+                opacity: 1;
+            }
+        }
+    }
+}
+
+.gallery_grid_b {
+    padding-top: 0;
+
+    .flex {
+        background-color: #DCD5B2;
+
+        .colL {
+            padding: 2rem 6rem;
+            width: 50%;
+            align-self: center;
+
+            .inner {
+                max-width: 50rem;
+            }
+
+            h2 {
+                margin-bottom: 1.5rem;
+            }
+
+            p {
+                font-size: 1.8rem
+            }
+
+            .btn_blk {
+                margin-top: 3rem;
+            }
+        }
+
+        .colR {
+            width: 50%;
+            @include flex;
+            position: relative;
+
+            .image {
+                @include img(85%);
+                height: 100%;
+                box-shadow: none;
+                @include radius(0);
+                width: 48rem;
+                margin-left: auto;
+
+                img {
+                    @include object;
+                    @include pos;
+                }
+            }
+
+            .sm_image {
+                @include img(40%);
+                width: 24rem;
+                box-shadow: none;
+                @include radius(0);
+                align-self: center;
+                position: absolute;
+                z-index: 1;
+                left: 3rem;
+
+                img {
+                    @include object;
+                    @include pos;
+                    padding: .5rem;
+                }
+            }
+        }
+    }
+}
+
